@@ -1,0 +1,147 @@
+/* ── GhostProtocol Terminal – Global Styles ───────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: "JetBrains Mono", "Fira Code", "Source Code Pro", "Courier New",
+    monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0e14;
+  overflow: hidden;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.15);
+  border-radius: 3px;
+}
+.terminal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.3);
+}
+
+/* ── Redacted Text ──────────────────────────────────────────────────── */
+
+.redacted {
+  color: #ff0044;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 0, 68, 0.7), 0 0 2px rgba(255, 0, 68, 0.5);
+  animation: glitch-in 0.35s ease-out;
+  position: relative;
+  padding: 0 2px;
+}
+
+.redacted::before {
+  content: "";
+  position: absolute;
+  inset: -1px -3px;
+  background: rgba(255, 0, 68, 0.06);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* ── Blinking Cursor ────────────────────────────────────────────────── */
+
+.cursor-blink {
+  animation: blink 0.8s step-end infinite;
+}
+
+/* ── CRT Scanlines Overlay ──────────────────────────────────────────── */
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(0, 0, 0, 0.025) 1px,
+    rgba(0, 0, 0, 0.025) 2px
+  );
+  pointer-events: none;
+}
+
+/* ── CRT Container Effects ──────────────────────────────────────────── */
+
+.crt-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────── */
+
+@keyframes glitch-in {
+  0% {
+    opacity: 0;
+    transform: translate(-2px, 1px) skewX(-5deg);
+    filter: blur(2px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(3px, -1px) skewX(3deg);
+    filter: blur(0);
+  }
+  40% {
+    transform: translate(-1px, 0) skewX(-2deg);
+  }
+  60% {
+    transform: translate(1px, 1px) skewX(1deg);
+  }
+  80% {
+    transform: translate(-1px, 0) skewX(0);
+  }
+  100% {
+    transform: translate(0) skewX(0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}

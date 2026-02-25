@@ -1,0 +1,18 @@
+# deps
+node_modules/
+
+# build output
+dist/
+
+# test / coverage
+coverage/
+
+# env
+.env
+.env.*
+
+# build cache
+*.tsbuildinfo
+
+# OS
+.DS_Store

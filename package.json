@@ -1,0 +1,14 @@
+{
+  "name": "ghostprotocol",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c cyan,green \"bun run --hot backend/src/index.ts\" \"bun run --cwd=frontend dev\"",
+    "test": "concurrently -n backend,frontend -c cyan,green \"bun run --cwd=backend test\" \"bun run --cwd=frontend test\"",
+    "test:backend": "bun run --cwd=backend test",
+    "test:frontend": "bun run --cwd=frontend test",
+    "install:all": "bun install && bun install --cwd=backend && bun install --cwd=frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
